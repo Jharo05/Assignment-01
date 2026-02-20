@@ -29,6 +29,6 @@ public class Assignment01_Restock {
                 return;
             }
         }
-        System.out.println("Item " + target + " not found.");
+        System.out.println("Item  not found.");
     }
 }

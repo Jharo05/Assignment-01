@@ -3,7 +3,7 @@
  * <p>
  * This class prints the inventory items with their names, prices, and stock quantities.
  *
- * @author Grant Hambric
+ * @author Jerardo Jose Haro
  * @course CS3354
  * @assignment Assignment 1
  */
