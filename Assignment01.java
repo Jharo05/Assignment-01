@@ -3,19 +3,17 @@ import java.util.Scanner;
 
 
 
-
-
-
 /**
  * Grocery Management System
  * <p>
- * This program allows the user to view and restock grocery items
- * using arrays for item names, prices, and stock counts.
+ * This program allows the user to view and restock grocery items using arrays for item names,
+ * prices, and stock counts.
  * 
  * <p>
- * The user can view the inventory by selecting option 1, which will display the item names, prices, and stock counts.
- * The user can restock an item by selecting option 2, which will prompt them to enter the name of the item and the amount to restock.
- * The program will continue to run until the user selects option 3 to quit.
+ * The user can view the inventory by selecting option 1, which will display the item names, prices,
+ * and stock counts. The user can restock an item by selecting option 2, which will prompt them to
+ * enter the name of the item and the amount to restock. The program will continue to run until the
+ * user selects option 3 to quit.
  * 
  *
  * @author Grant Hambric
@@ -27,8 +25,10 @@ import java.util.Scanner;
 public class Assignment01 {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        String[] itemNames = new String[10];
-        double[] itemPrices = new double[10];
+        String[] itemNames = {"Milk", "Bread", "Eggs", "Rice", "Chicken", "Apples", "Bananas",
+                "Cheese", "Pasta", "Orange Juice"};
+
+        double[] itemPrices = {3.49, 2.99, 4.59, 8.99, 12.49, 1.99, 1.29, 5.49, 2.49, 3.99};
         int[] itemStocks = new int[10];
 
         while (true) {
@@ -53,6 +53,10 @@ public class Assignment01 {
                     target = scanner.nextLine();
                     System.out.println("Enter the amount to restock: ");
                     amount = scanner.nextInt();
+                    if (amount < 0) {
+                        System.out.println("Invalid amount. Cannot Restock negative numbers.");
+                        break;
+                    }
                     Assignment01_Restock.restockItem(itemNames, itemStocks, target, amount);
                     break;
                 case 3:
