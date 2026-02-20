@@ -41,17 +41,19 @@ public class Assignment01 {
             switch (choice) {
                 case 1:
                     System.out.println("Viewing inventory...");
-                    Assignment01_Utils.printInventory(itemNames, itemPrices, itemStocks);
+                    Assignment01_Print.printInventory(itemNames, itemPrices, itemStocks);
                     break;
                 case 2:
                     System.out.println("Restocking item...");
                     String target;
                     int amount;
-                    System.out.print("Enter the name of the item to restock: ");
+
+                    scanner.nextLine();
+                    System.out.println("Enter the name of the item to restock: ");
                     target = scanner.nextLine();
-                    System.out.print("Enter the amount to restock: ");
+                    System.out.println("Enter the amount to restock: ");
                     amount = scanner.nextInt();
-                    restockItem(itemNames, itemStocks, target, amount);
+                    Assignment01_Restock.restockItem(itemNames, itemStocks, target, amount);
                     break;
                 case 3:
                     System.out.println("Quitting the program. Goodbye!");
@@ -61,6 +63,5 @@ public class Assignment01 {
                     System.out.println("Invalid choice. Please try again.");
             }
         }
-    scanner.close();
     }
 }
